@@ -1,0 +1,20 @@
+{% extends 'hms/base.html' %}
+
+{% block content %}
+
+<h2>Login to Modern Hospital</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Login</button>
+</form>
+
+<p>
+    Don't have an account?
+    <a href="{% url 'register' %}">Register</a>
+</p>
+
+{% endblock %}

@@ -7,21 +7,14 @@
 <form method="POST">
     {% csrf_token %}
 
-    <div>
-        <label>Patient Name:</label>
-        <input type="text" name="name" placeholder="Enter patient name" required>
-    </div>
+        {{ form.as_p }}
 
-    <br>
-
-    <div>
-        <label>Age:</label>
-        <input type="number" name="age" placeholder="Enter age" required>
-    </div>
-
-    <br>
-
-    <button type="submit">Register Patient</button>
+    <button type="submit">Register</button>
 </form>
+
+<p>
+    Already have an account?
+    <a href="{% url 'login' %}">Login</a>
+</p>
 
 {% endblock %}
