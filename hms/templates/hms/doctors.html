@@ -1,0 +1,18 @@
+{% extends 'hms/base.html' %}
+{% block content %}
+
+    <h2>Our Doctors</h2>
+    
+    {% for doctor in doctors %}
+    <div>
+        <h3>{{ doctor.name }}</h3>
+        <p>Specialization: {{ doctor.specialization }}</p>
+        <p>Experience: {{ doctor.experience }} years</p>
+    </div>
+
+{% empty %}
+    <p>No doctors available.</p>
+
+{% endfor %}
+
+{% endblock %}
