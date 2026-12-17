@@ -1,0 +1,19 @@
+{% extends 'hms/base.html' %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+<p>Welcome, {{ request.user.username }}!</p>
+
+<nav>
+    <a href="#">Manage Doctors</a>
+    <a href="#">Manage Patients</a>
+    <a href="#">Manage Appointments</a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+{% endblock %}
