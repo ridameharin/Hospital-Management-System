@@ -2,6 +2,7 @@
 
 {% block content %}
 
+<div class="admin-dashboard"></div>
 <h2>Admin Dashboard</h2>
 <p>Welcome, {{ request.user.username }}!</p>
 
@@ -9,11 +10,11 @@
     <a href="#">Manage Doctors</a>
     <a href="#">Manage Patients</a>
     <a href="#">Manage Appointments</a>
-
-    <form method="POST" action="{% url 'logout' %}">
+</div>
+    <!-- <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
         <button type="submit">Logout</button>
-    </form>
+    </form> -->
 </nav>
 
 {% endblock %}

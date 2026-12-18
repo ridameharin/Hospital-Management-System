@@ -24,24 +24,29 @@ class Patient(models.Model):
         limit_choices_to={'role': 'PATIENT'}
     )
 
-    age = models.IntegerField()
-    phone = models.CharField(max_length=10)
-    address = models.TextField()
+    age = models.IntegerField(null=True,blank=True)
+    phone = models.CharField(max_length=10,blank=True)
+    address = models.TextField(blank=True)
 
     def __str__(self):
         return self.user.get_full_name() or self.user.username
 
 class Appointment(models.Model):
 
-    user = models.ForeignKey(
+    patient = models.ForeignKey(
         Patient,
-        on_delete=models.CASCADE,
-        limit_choices_to={'role': 'DOCTOR'}
+        on_delete=models.CASCADE
+    )
+    doctor = models.ForeignKey(
+        Doctor,
+        on_delete=models.CASCADE
     )
 
     appointment_date = models.DateField()
     appointment_time = models.TimeField()
-    phone = models.TextField()
+    reason = models.TextField()
+    phone = models.CharField(max_length=10)
+    status=models.CharField(max_length=20,default='Pending')
 
     def __str__(self):
         return f"{self.patient} - {self.doctor}"

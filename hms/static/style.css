@@ -26,3 +26,14 @@ footer {
     background-color: #176b87;
     color: white;
 }
+
+.admin-dashboard a {
+    color: #176b87;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.admin-dashboard a:hover {
+    text-decoration: underline;
+}

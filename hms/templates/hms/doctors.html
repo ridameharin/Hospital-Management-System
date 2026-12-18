@@ -5,13 +5,13 @@
     
     {% for doctor in doctors %}
     <div>
-        <h3>{{ doctor.name }}</h3>
+        <h3>{{ doctor.user.get_full_name|default:doctor.user.username }}</h3>
         <p>Specialization: {{ doctor.specialization }}</p>
-        <p>Experience: {{ doctor.experience }} years</p>
+        <p>Department: {{ doctor.department }}</p>
     </div>
 
 {% empty %}
-    <p>No doctors available.</p>
+    <p>No doctors are currently available.</p>
 
 {% endfor %}
 

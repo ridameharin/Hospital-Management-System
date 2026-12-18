@@ -1,0 +1,28 @@
+{% extends 'hms/base.html' %}
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+<p>Welcome, Dr. {{ request.user.get_full_name|default:request.user.username }}!</p>
+
+<h3>My Appointments</h3>
+{% for appointment in appointments %}
+<div>
+    <h4>Patient: {{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}</h4>
+    
+    <p>Date: {{ appointment.appointment_date }}</p>
+    <p>Time: {{ appointment.appointment_time }}</p>
+    <p>Reason: {{ appointment.reason }}</p>
+    <p>Status: {{ appointment.status }}</p>
+</div>
+<hr>
+{% empty %}
+<p>No appointments assigned to you yet.</p>
+{% endfor %}
+<nav>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+{% endblock %}
